@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mídia Kit Piahzin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a pitch sheet a brand manager scans in 20 seconds
+   IDEA the back of a game box: hero shot, screenshots row, stats, "what's inside"
+   PICTURE the creator photo as a framed card in the red band + a row of real video covers with view badges
+   COLOUR white ground, electric blue #2347ff fields, ink #141112, yellow #ffd23f sticker only on the key figure
+   TYPE Archivo 900 display + Archivo text
+   LAYOUT red band: name/pitch left, photo card right; stats strip; covers row; profiles; prices + why; ideas; contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141112);--ink:light-dark(#141112,#f4efee);--mut:light-dark(#5d5556,#b6abab);--red:#2347ff;--redk:light-dark(#1a37d6,#9aabff);--yel:#ffd23f;--pan:light-dark(#f6f1f0,#1f1a1b);--line:light-dark(#e4dbda,#332b2c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:0}
+.lead{color:var(--mut);max-width:62ch;margin-bottom:22px}
+.top{background:var(--red);color:#fff;padding-bottom:clamp(36px,5vw,64px)}
+.top .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.top h1{font-size:clamp(56px,9vw,108px)}
+.top .sub{font-size:clamp(17px,2vw,21px);font-weight:600;margin-top:14px;max-width:32em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{border:1.5px solid #fff;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:#fff;color:#141112;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:6px;min-height:44px;word-break:break-all}
+.cta:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.photo{position:relative;justify-self:center;width:min(100%,400px)}
+.photo .frame{background:#fff;padding:12px 12px 48px;border-radius:4px;transform:rotate(2.5deg);box-shadow:0 18px 40px rgba(0,12,90,.35)}
+.photo .frame img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:2px}
+.photo .cap{position:absolute;left:24px;bottom:14px;color:#141112;font-weight:800;font-size:15px;transform:rotate(2.5deg);transform-origin:left}
+.sticker{position:absolute;left:-26px;top:22px;background:var(--yel);color:#141112;border-radius:50%;width:122px;height:122px;display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.sticker b{font-size:25px;font-weight:900;line-height:1;white-space:nowrap}
+.sticker small{font-size:13px;font-weight:700;line-height:1.15}
+.strip{background:#141112;color:#fff;padding-block:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stats b{display:block;font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1;white-space:nowrap}
+.stats span{font-size:14px;color:#cfc6c6}
+.covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.cv{margin:0}
+.cv .img{position:relative;border-radius:8px;overflow:hidden;background:var(--pan);aspect-ratio:3/4}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv .badge{position:absolute;left:8px;bottom:8px;background:var(--red);color:#fff;font-weight:900;font-size:17px;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.cv figcaption{margin-top:9px;font-size:15px;line-height:1.3;font-weight:600}
+.cv figcaption em{display:block;font-style:normal;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
+.cv figcaption strong{color:var(--redk)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:22px}
+.card .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.card .net{font-size:13px;font-weight:800;color:var(--redk)}
+.card p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:14px 16px;border-top:1px solid var(--line);padding-top:14px}
+.st b{display:block;font-size:23px;font-weight:900;line-height:1.1;white-space:nowrap}
+.st span{font-size:13px;color:var(--mut)}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+.more div{border-top:3px solid var(--ink);padding-top:10px}
+.more b{font-size:19px;font-weight:900;display:block}
+.more span{color:var(--mut);font-size:14px;display:block;line-height:1.4}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.audg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+.audg h3{font-size:17px;margin-bottom:10px}
+.hb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.hb .tr{height:14px;background:var(--pan);border-radius:3px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--red);border-radius:3px}
+.hb b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.audg{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:44px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.p{text-align:right;font-weight:900;font-size:18px;white-space:nowrap}
+th.p{text-align:right}
+td small{display:block;color:var(--mut);font-size:14px}
+.tt{margin:22px 0 4px;font-size:18px}
+ul.why{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
+ul.why li{padding-left:22px;position:relative}
+ul.why li::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;background:var(--red);border-radius:2px}
+ul.why b{display:block}
+.fit{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fit span{background:var(--pan);border:1px solid var(--line);border-radius:4px;padding:5px 11px;font-size:14px}
+.ideas{background:var(--pan)}
+.idg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.idg article{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px}
+.idg h3{font-size:19px;margin-bottom:6px}
+.idg q{display:block;font-weight:800;margin:8px 0;quotes:"“" "”"}
+.idg p{color:var(--mut);font-size:15px}
+.idg small{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--redk)}
+.foot{background:var(--red);color:#fff}
+.foot .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.foot img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.foot h2{color:#fff;font-size:clamp(28px,4vw,44px)}
+.foot a{color:#fff;font-weight:800}
+.foot .c{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px;margin-top:10px}
+.foot .mail{font-size:clamp(19px,2.4vw,26px);font-weight:900;display:inline-block;margin-top:8px;word-break:break-all}
+@media(max-width:980px){.covers{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.cv{scroll-snap-align:start}.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.top .in,.split{grid-template-columns:minmax(0,1fr)}.cards,.idg{grid-template-columns:minmax(0,1fr)}.photo{width:min(78%,340px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sticker{width:96px;height:96px;left:-14px}.sticker b{font-size:20px}th,td{padding:10px 6px}.foot .in{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  :root{color-scheme:light}
+  @page{size:A4;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:13px}
+  .band{padding:22px 34px}
+  .top .in{grid-template-columns:1.25fr 1fr}
+  .top h1{font-size:76px}
+  .photo{width:250px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .covers{grid-template-columns:repeat(5,1fr);overflow:visible}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .idg{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1.45fr 1fr}
+  .more{grid-template-columns:repeat(4,1fr)}
+  .audg{grid-template-columns:repeat(3,1fr)}
+  .card,.cv,.idg article,tr,.foot{break-inside:avoid}
+  .pb{break-before:page}
+  .foot .in{grid-template-columns:auto 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="in">
+    <div>
+      <h1>Piahzin</h1>
+      <p class="sub">A história de um jogo inteiro em 2 minutos. Games e Pokémon para um público jovem e brasileiro, no TikTok, Instagram e YouTube.</p>
+      <div class="tags"><span>Games</span><span>Pokémon</span><span>Lore explicada</span><span>Gamedev indie</span><span>Brasil</span></div>
+      <a class="cta" href="mailto:piahzin.parcerias@gmail.com">piahzin.parcerias@gmail.com</a>
+    </div>
+    <div class="photo">
+      <div class="frame"><img src="img/lucas.jpg" alt="Foto do Lucas, o Piahzin, sorrindo em um evento"></div>
+      <span class="cap">Lucas · Piahzin</span>
+      <div class="sticker"><b>48,4 mil</b><small>seguidores<br>somados</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip band">
+  <div class="in stats">
+    <div><b>2 mi</b><span>curtidas no TikTok</span></div>
+    <div><b>1,4 mi</b><span>views nos 2 maiores vídeos</span></div>
+    <div><b>17,5 mil</b><span>views por vídeo de história de jogos</span></div>
+    <div><b>3.600+</b><span>vídeos publicados</span></div>
+  </div>
+</div>
+
+<section class="band">
+  <div class="in">
+    <h2>Um vídeo meu já chegou a mais de 50 vezes o número de seguidores</h2>
+    <p class="lead">O TikTok distribui pelo assunto, não só para quem já segue. Os vídeos de história de jogos e de curiosidade Pokémon viralizam para além da base, e é esse alcance que uma marca compra.</p>
+    <div class="covers" id="covers"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Dois perfis, dois públicos que conversam</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="h"><h3>@piahzin</h3><span class="net">TikTok</span></div>
+        <p>História de jogos explicada em 1 a 2 minutos, com o meu rosto na câmera. Elden Ring, Subnautica, Gears of War, Hollow Knight. Também faço live na Twitch.</p>
+        <div class="st">
+          <div><b>13,8 mil</b><span>seguidores</span></div>
+          <div><b>415,9 mil</b><span>curtidas</span></div>
+          <div><b>17,5 mil</b><span>views por vídeo de história*</span></div>
+          <div><b>1,27×</b><span>mais views que seguidores</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="h"><h3>@fusaopokemon</h3><span class="net">TikTok</span></div>
+        <p>Fusões de Pokémon pedidas pelos seguidores nos comentários, mais curiosidades sobre o anime e os filmes. Um acervo de 1.396 vídeos que continua sendo encontrado pela busca do TikTok.</p>
+        <div class="st">
+          <div><b>25 mil</b><span>seguidores</span></div>
+          <div><b>1,6 mi</b><span>curtidas</span></div>
+          <div><b>49,1 mil</b><span>views nos últimos 60 dias</span></div>
+          <div><b>79%</b><span>das views vêm da busca</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="more">
+      <div><b>@fusaopokemon</b><span>Instagram · 3,47 mil seguidores · Reels com cerca de 2 mil views</span></div>
+      <div><b>@ggwpgamespiahzin</b><span>Instagram novo · 479 seguidores · Reels de até 122 mil views</span></div>
+      <div><b>Fusão Pokémon</b><span>YouTube · 3,02 mil inscritos · 803 vídeos</span></div>
+      <div><b>GGWP Games</b><span>YouTube · 2,65 mil inscritos · 209 vídeos de história de jogos</span></div>
+    </div>
+    <p class="note">*Mediana dos vídeos de história de jogos de 2024 e 2025, sem os fixados. Números de 09/12/2026, públicos e do TikTok Studio.</p>
+  </div>
+</section>
+
+<section class="band aud" style="padding-top:0">
+  <div class="in">
+    <h2>Quem assiste: homens jovens, brasileiros, que jogam</h2>
+    <div class="audg">
+      <div><h3>Gênero</h3><div id="g"></div></div>
+      <div><h3>Idade</h3><div id="a"></div></div>
+      <div><h3>País</h3><div id="c"></div><p class="note">Seguidores mais ativos por volta das 19h.</p></div>
+    </div>
+    <p class="note">Seguidores do @fusaopokemon, TikTok Studio, 09/12/2026.</p>
+  </div>
+</section>
+
+<section class="band pb" style="padding-top:0">
+  <div class="in split">
+    <div>
+      <h2>Formatos e valores</h2>
+      <h3 class="tt">Publi no meu perfil</h3>
+      <div class="scroll"><table><thead><tr><th>Formato</th><th class="p">A partir de</th></tr></thead><tbody id="publi"></tbody></table></div>
+      <h3 class="tt">UGC: vídeo para o seu perfil ou anúncio</h3>
+      <div class="scroll"><table><thead><tr><th>Formato</th><th class="p">A partir de</th></tr></thead><tbody id="ugc"></tbody></table></div>
+      <h3 class="tt">Adicionais</h3>
+      <div class="scroll"><table><thead><tr><th>Item</th><th class="p">Valor</th></tr></thead><tbody id="extra"></tbody></table></div>
+      <p class="note">Roteiro aprovado pela marca antes de gravar, com 2 rodadas de ajuste. Publi sempre sinalizada como conteúdo pago. Pagamento 50% na aprovação e 50% na publicação. Pacotes de 3 vídeos ou mais: 10% a 15% de desconto.</p>
+    </div>
+    <div>
+      <h2>Por que comigo</h2>
+      <ul class="why">
+        <li><b>Eu crio jogos, não só falo deles</b>Desenvolvi sozinho o Dragon Idle (dragonidle.com.br), um jogo idle gratuito para navegador. Entendo de produto, loja e lançamento.</li>
+        <li><b>Gancho nos 2 primeiros segundos</b>Mais de 3.600 vídeos curtos publicados. Sei o que segura a pessoa até o fim.</li>
+        <li><b>Rosto, voz e edição</b>Gravo, narro e edito. A marca recebe o vídeo pronto, vertical, com legenda.</li>
+        <li><b>Público que pede o próximo vídeo</b>Boa parte do conteúdo nasce de pedidos nos comentários, o que mantém a audiência ativa.</li>
+      </ul>
+      <h3 style="margin-top:26px">Marcas que combinam</h3>
+      <div class="fit"><span>Jogos mobile e PC</span><span>Lojas de games</span><span>Cards e colecionáveis</span><span>Periféricos e setup</span><span>Apps e plataformas</span><span>Cursos de programação</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ideas">
+  <div class="in">
+    <h2>Como o seu produto entra no vídeo</h2>
+    <p class="lead">O produto vira um capítulo da história, não um intervalo. Os 3 primeiros segundos prendem por conta própria, e a marca aparece quando a pessoa já está dentro.</p>
+    <div class="idg" id="ideas"></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="in">
+    <img src="img/lucas.jpg" alt="">
+    <div>
+      <h2>Vamos fazer um vídeo juntos?</h2>
+      <a class="mail" href="mailto:piahzin.parcerias@gmail.com">piahzin.parcerias@gmail.com</a>
+      <div class="c">
+        <span><a href="https://linktr.ee/piahzin">linktr.ee/piahzin</a></span>
+        <span><a href="Midia-Kit-Piahzin.pdf">Baixar em PDF</a></span>
+        <span>TikTok: <a href="https://www.tiktok.com/@piahzin">@piahzin</a> · <a href="https://www.tiktok.com/@fusaopokemon">@fusaopokemon</a></span>
+        <span>Instagram: <a href="https://www.instagram.com/fusaopokemon/">@fusaopokemon</a> · <a href="https://www.instagram.com/ggwpgamespiahzin/">@ggwpgamespiahzin</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const covers=[
+    {img:"subnautica",t:"A história de Subnautica em 1 minuto",p:"@piahzin",v:"718,7 mil",x:52},
+    {img:"pikachu",t:"Por que o Pikachu nunca entra na pokébola?",p:"@fusaopokemon",v:"680,5 mil",x:27},
+    {img:"eldenring",t:"A história de Elden Ring com a DLC",p:"@piahzin",v:"183,6 mil",x:13},
+    {img:"fusao",t:"Fusão Groudon + Necrozma, pedida nos comentários",p:"@fusaopokemon",v:"110,4 mil",x:4},
+    {img:"hollowknight",t:"A história de Hollow Knight em 1 minuto e meio",p:"@piahzin",v:"4,9 mil",x:0}
+  ];
+  document.getElementById('covers').innerHTML=covers.map(c=>`<figure class="cv"><div class="img"><img src="img/${c.img}.jpg" alt="Capa do vídeo: ${c.t}"><span class="badge">▶ ${c.v}</span></div><figcaption>${c.t}<em>${c.p}${c.x?` · <strong>${c.x}× os seguidores</strong>`:' · formato com rosto na câmera'}</em></figcaption></figure>`).join('');
+
+  const row=r=>`<tr><td><b>${r[0]}</b><small>${r[1]}</small></td><td class="p">${r[2]}</td></tr>`;
+  const put=(id,rows)=>{document.getElementById(id).innerHTML=rows.map(row).join('')};
+  put('publi',[
+    ["Vídeo no @piahzin","Publi integrada ao formato de história de jogos, até 2 min, com rosto","R$ 380"],
+    ["Vídeo no @fusaopokemon","Publi integrada ao formato do perfil, até 60 s","R$ 150"],
+    ["Combo nos dois perfis","Um vídeo adaptado para cada público","R$ 450"],
+    ["Repost no Instagram ou Shorts","O mesmo vídeo em mais uma plataforma","+ 20%"],
+    ["Link na bio","Link fixo no perfil por 7 dias","R$ 80"]
+  ]);
+  put('ugc',[
+    ["Vídeo UGC até 60 s","Roteiro, gravação e edição. Inclui 30 dias de uso orgânico no perfil da marca","R$ 300"],
+    ["Gancho extra","Mesma gravação com outra abertura, para teste A/B","R$ 40"],
+    ["Cortes de 15 s e 6 s","Versões curtas para anúncio","R$ 50 cada"],
+    ["Material bruto","Todos os takes, sem edição","+ 30%"]
+  ]);
+  put('extra',[
+    ["Uso em anúncio pago","Por período de 30 dias","+ 40%"],
+    ["Spark Ads / whitelisting","A marca impulsiona o vídeo pelo meu perfil, por mês","+ 30%"],
+    ["Exclusividade de categoria","30 dias sem concorrentes diretos","+ 20%"],
+    ["Entrega expressa","Em menos de 48 horas","+ 30%"]
+  ]);
+  const hb=(id,rows)=>{document.getElementById(id).innerHTML=rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="tr"><i style="width:${r[1]}%"></i></div><b>${String(r[1]).replace('.',',')}%</b></div>`).join('')};
+  hb('g',[["Masculino",84],["Feminino",16]]);
+  hb('a',[["18 a 24",45],["25 a 34",38.9],["35 a 44",10.1],["45 ou mais",6]]);
+  hb('c',[["Brasil",83.2],["Outros",16.8]]);
+  const ideas=[
+    ["Jogo mobile ou de PC","A história do jogo em 2 minutos","Esse jogo começa com uma pergunta que ninguém responde.","Conto a premissa como conto Elden Ring ou Subnautica, e mostro o gameplay. O link vem no fim, depois da virada da história.","Produto em cerca de 50% da tela"],
+    ["Periférico ou setup","Testei por 7 dias","Joguei uma semana inteira só com isso, e uma coisa me surpreendeu.","Review honesto com rosto, cenas de jogo e um antes e depois. Dois benefícios concretos, sem lista de especificações.","Produto entre 15 e 40 s"],
+    ["App, loja ou curso","Bastidores de quem cria jogos","Eu fiz um jogo sozinho. Isso aqui me ajudou de verdade.","Uso o Dragon Idle, o jogo que eu desenvolvi, como prova real. Funciona para ferramentas, cursos de programação e lojas.","Produto como parte da história"]
+  ];
+  document.getElementById('ideas').innerHTML=ideas.map(i=>`<article><h3>${i[0]}</h3><p>${i[1]}</p><q>${i[2]}</q><p>${i[3]}</p><small>${i[4]}</small></article>`).join('');
+}
+</script>
+</body>
+</html>
